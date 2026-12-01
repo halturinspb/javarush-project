@@ -1,7 +1,10 @@
 package com.javarush.task.task25.task2503;
 
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
+
+import static com.javarush.task.task17.task1722.Solution.values;
 
 public enum Column implements Columnable {
     Customer("Customer"),
@@ -25,8 +28,8 @@ public enum Column implements Columnable {
      * @throws IllegalArgumentException при дубликате колонки
      */
     public static void configureColumns(Column... newOrder) {
-        realOrder = new int[values().length];
-        for (Column column : values()) {
+        realOrder = new int[Column.values().length];
+        for (Column column : Column.values()) {
             realOrder[column.ordinal()] = -1;
             boolean isFound = false;
 
@@ -49,19 +52,13 @@ public enum Column implements Columnable {
      * @return список колонок
      */
     public static List<Column> getVisibleColumns() {
-        //заполнить коллекцию null значениями. утилитареы классы заполнения list null.
-        List<Column> visibleColumns = new LinkedList<>();
-        int value = 0;
-        int numberOfIteration = 0;
-        while (numberOfIteration < values().length + 1) {
-            numberOfIteration++;
-            for (int index = 0; index < realOrder.length; index++) {
-                if (realOrder[index] == value) {
-                    visibleColumns.add(values()[index]);
-                    value++;
-                }
+        List<Column> visibleColumns = new LinkedList<>(Collections.nCopies(values().length, null));
+        for (int index = 0; index < values().length; index++) {
+            if (realOrder[index] >= 0) {
+                visibleColumns.set(realOrder[index], values()[index]);
             }
         }
+        visibleColumns.removeAll(Collections.singleton(null));
 
         return visibleColumns;
     }
@@ -78,6 +75,6 @@ public enum Column implements Columnable {
 
     @Override
     public void hide() {
-
+        realOrder[ordinal()] = -1;
     }
 }

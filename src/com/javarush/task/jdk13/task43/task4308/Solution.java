@@ -1,8 +1,12 @@
 package com.javarush.task.jdk13.task43.task4308;
 
+import org.apache.commons.collections.CollectionUtils;
+
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
+
 
 /* 
 Какая операция 1
@@ -14,15 +18,17 @@ public class Solution {
         Set<Integer> setA = Set.of(435, 12, 56, 1, 9066);
         Set<Integer> setB = Set.of(1, 435, 12, 56, 11, 9067);
         System.out.println(compute(setA, setB));
+
     }
 
     public static Collection<Integer> compute(Set<Integer> setA, Set<Integer> setB) {
-        Set<Integer> result = new HashSet<>();
-        for (Integer i : setA) {
-            if (setB.contains(i)) {
-                result.add(i);
-            }
-        }
-        return result;
+//        Set<Integer> result = new HashSet<>();
+//        for (Integer i : setA) {
+//            if (setB.contains(i)) {
+//                result.add(i);
+//            }
+//        }
+//        return result;
+        return CollectionUtils.intersection(setA, setB);
     }
 }

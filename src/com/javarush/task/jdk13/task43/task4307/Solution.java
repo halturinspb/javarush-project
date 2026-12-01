@@ -32,7 +32,8 @@ public class Solution {
 
     public static void printDefaultValueIfNullObject(final String[] values, final String defaultValue) {
         for (String o : values) {
-//            System.out.println(ObjectUtils.defaultIfNull(o, defaultValue));
+           System.out.println(Objects.requireNonNullElse(o, defaultValue));
+
         }
     }
 }

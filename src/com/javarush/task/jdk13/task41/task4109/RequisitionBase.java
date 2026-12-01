@@ -7,4 +7,17 @@ public abstract class RequisitionBase extends AbstractEntity {
     public String utmMark;
     public String webinarType;
     public String promoCode;
+
+    public RequisitionBase() {
+    }
+
+    public RequisitionBase(RequisitionBase target) {
+        super(target);
+        this.user = target.user.clone();
+        this.name = target.name;
+        this.mail = target.mail;
+        this.utmMark = target.utmMark;
+        this.webinarType = target.webinarType;
+        this.promoCode = target.promoCode;
+    }
 }

@@ -20,7 +20,11 @@ public class Solution {
         Column.configureColumns(Column.Amount, Column.AccountNumber, Column.BankName);
 
         for (Columnable columnable : Column.getVisibleColumns()) {
-            System.out.println(columnable.getColumnName());
+            if (columnable == null) {
+                System.out.println("null");
+            } else {
+                System.out.println(columnable.getColumnName());
+            }
         }
 
         System.out.println("--------------------");
