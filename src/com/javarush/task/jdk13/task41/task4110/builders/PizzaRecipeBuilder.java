@@ -10,16 +10,6 @@ public class PizzaRecipeBuilder implements Builder {
     private String sauce;
     private String topping;
 
-    public PizzaRecipeBuilder() {
-    }
-
-    public PizzaRecipeBuilder(PizzaType type, String dough, String sauce, String topping) {
-        this.type = type;
-        this.dough = dough;
-        this.sauce = sauce;
-        this.topping = topping;
-    }
-
     @Override
     public void setType(PizzaType type) {
         this.type = type;

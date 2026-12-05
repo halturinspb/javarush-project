@@ -1,6 +1,6 @@
 package com.javarush.task.jdk13.task41.task4109;
 
-public class User {
+public class User extends AbstractEntity{
     public String socialKey;
     public String secretKey;
     public String displayName;
@@ -20,6 +20,7 @@ public class User {
     }
 
     public User(User target){
+        super(target);
         this.socialKey = target.socialKey;
         this.secretKey = target.secretKey;
         this.displayName = target.displayName;
@@ -36,7 +37,7 @@ public class User {
         this.statusMessage = target.statusMessage;
     }
 
-
+    @Override
     public User clone()  {
         return new User(this);
     }
